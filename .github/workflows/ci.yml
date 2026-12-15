@@ -29,6 +29,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: pip install -q "swarmkit-runtime>=1.205.0" pyyaml jsonschema uv
+      - name: Install the fluree CLI (the one server npx and uvx do not fetch)
+        run: scripts/install_fluree.sh
       - name: SwarmKit parses, governs and calls every bundle it can
         run: python3 scripts/check_contract.py
         env:

@@ -8,7 +8,7 @@ an argument, or disappears, and the entry keeps claiming it works. A nightly job
 here and asks whether the tool each skill names still exists, so *verified* carries a date rather
 than a promise.
 
-**16 bundles · 52 skills.**
+**17 bundles · 56 skills.**
 
 ## How an entry is checked
 
@@ -48,6 +48,7 @@ wants. Every entry here has that already written down and checked.
 | ❌ | [Excel](skills/excel/) | 6 | `pypi excel-mcp-server` | 2026-12-14 |
 | ✅ | [Fetch](skills/fetch/) | 1 | `pypi mcp-server-fetch` | 2026-12-14 |
 | ✅ | [Filesystem](skills/filesystem/) | 4 | `npm @modelcontextprotocol/server-filesystem` | 2026-12-14 |
+| ⬜ | [Fluree Memory](skills/fluree-memory/) | 4 | `github fluree/db (fluree CLI, `fluree mcp serve`)` | — |
 | ✅ | [Git](skills/git/) | 3 | `pypi mcp-server-git` | 2026-12-14 |
 | 🔑 | [Gmail](skills/gmail/) | 3 | `Google Workspace remote MCP — https://developers.google.com/workspace/guides/configure-mcp-servers` | 2026-12-14 |
 | 🔑 | [Google Calendar](skills/google-calendar/) | 4 | `Google Workspace remote MCP — https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server` | 2026-12-14 |
@@ -160,6 +161,19 @@ Needs swarmkit-runtime `>=1.199.0` · upstream `npm @modelcontextprotocol/server
 | [`fs-read-file`](skills/filesystem/README.md) | `read_file` | read |
 | [`fs-search-files`](skills/filesystem/README.md) | `search_files` | read |
 | [`fs-write-file`](skills/filesystem/README.md) | `write_file` | write |
+
+### ⬜ [Fluree Memory](skills/fluree-memory/)
+
+Typed memories — facts, decisions, constraints — that an agent recalls and updates in place.
+
+Needs swarmkit-runtime `>=1.199.0` · upstream `github fluree/db (fluree CLI, `fluree mcp serve`)`
+
+| skill | tool | effects |
+| --- | --- | --- |
+| [`fluree-memory-add`](skills/fluree-memory/README.md) | `memory_add` | write |
+| [`fluree-memory-recall`](skills/fluree-memory/README.md) | `memory_recall` | read |
+| [`fluree-memory-status`](skills/fluree-memory/README.md) | `memory_status` | read |
+| [`fluree-memory-update`](skills/fluree-memory/README.md) | `memory_update` | write |
 
 ### ✅ [Git](skills/git/)
 
