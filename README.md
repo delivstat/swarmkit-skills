@@ -42,23 +42,23 @@ wants. Every entry here has that already written down and checked.
 
 | | bundle | skills | needs | verified |
 | --- | --- | --- | --- | --- |
-| ✅ | [Chrome DevTools](skills/chrome-devtools/) | 5 | `npm chrome-devtools-mcp` | 2026-12-14 |
-| ✅ | [Context7](skills/context7/) | 2 | `npm @upstash/context7-mcp` | 2026-12-14 |
-| ✅ | [DuckDB](skills/duckdb/) | 3 | `pypi mcp-server-motherduck` | 2026-12-14 |
-| ❌ | [Excel](skills/excel/) | 6 | `pypi excel-mcp-server` | 2026-12-14 |
-| ✅ | [Fetch](skills/fetch/) | 1 | `pypi mcp-server-fetch` | 2026-12-14 |
-| ✅ | [Filesystem](skills/filesystem/) | 4 | `npm @modelcontextprotocol/server-filesystem` | 2026-12-14 |
-| ⬜ | [Fluree Memory](skills/fluree-memory/) | 4 | `github fluree/db (fluree CLI, `fluree mcp serve`)` | — |
-| ✅ | [Git](skills/git/) | 3 | `pypi mcp-server-git` | 2026-12-14 |
-| 🔑 | [Gmail](skills/gmail/) | 3 | `Google Workspace remote MCP — https://developers.google.com/workspace/guides/configure-mcp-servers` | 2026-12-14 |
-| 🔑 | [Google Calendar](skills/google-calendar/) | 4 | `Google Workspace remote MCP — https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server` | 2026-12-14 |
-| 🔑 | [Cloudflare Kitesurf](skills/kitesurf/) | 6 | `npm chrome-devtools-mcp, connected to Cloudflare Browser Run (browser=kitesurf) — https://developers.cloudflare.com/browser-run/cdp/mcp-clients/` | 2026-12-14 |
-| ✅ | [MarkItDown](skills/markitdown/) | 1 | `pypi markitdown-mcp` | 2026-12-14 |
-| ✅ | [Memory](skills/memory/) | 2 | `npm @modelcontextprotocol/server-memory` | 2026-12-14 |
-| ✅ | [Playwright](skills/playwright/) | 3 | `npm @playwright/mcp` | 2026-12-14 |
-| ✅ | [Sequential Thinking](skills/sequential-thinking/) | 1 | `npm @modelcontextprotocol/server-sequential-thinking` | 2026-12-14 |
-| ❌ | [Serena](skills/serena/) | 6 | `git github.com/oraios/serena` | 2026-12-14 |
-| ✅ | [Time](skills/time/) | 2 | `pypi mcp-server-time` | 2026-12-14 |
+| ✅ | [Chrome DevTools](skills/chrome-devtools/) | 5 | `npm chrome-devtools-mcp` | 2026-12-15 |
+| ✅ | [Context7](skills/context7/) | 2 | `npm @upstash/context7-mcp` | 2026-12-15 |
+| ✅ | [DuckDB](skills/duckdb/) | 3 | `pypi mcp-server-motherduck` | 2026-12-15 |
+| ❌ | [Excel](skills/excel/) | 6 | `pypi excel-mcp-server` | 2026-12-15 |
+| ✅ | [Fetch](skills/fetch/) | 1 | `pypi mcp-server-fetch` | 2026-12-15 |
+| ✅ | [Filesystem](skills/filesystem/) | 4 | `npm @modelcontextprotocol/server-filesystem` | 2026-12-15 |
+| ✅ | [Fluree Memory](skills/fluree-memory/) | 4 | `github fluree/db (fluree CLI, `fluree mcp serve`)` | 2026-12-15 |
+| ✅ | [Git](skills/git/) | 3 | `pypi mcp-server-git` | 2026-12-15 |
+| 🔑 | [Gmail](skills/gmail/) | 3 | `Google Workspace remote MCP — https://developers.google.com/workspace/guides/configure-mcp-servers` | 2026-12-15 |
+| 🔑 | [Google Calendar](skills/google-calendar/) | 4 | `Google Workspace remote MCP — https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server` | 2026-12-15 |
+| 🔑 | [Cloudflare Kitesurf](skills/kitesurf/) | 6 | `npm chrome-devtools-mcp, connected to Cloudflare Browser Run (browser=kitesurf) — https://developers.cloudflare.com/browser-run/cdp/mcp-clients/` | 2026-12-15 |
+| ✅ | [MarkItDown](skills/markitdown/) | 1 | `pypi markitdown-mcp` | 2026-12-15 |
+| ✅ | [Memory](skills/memory/) | 2 | `npm @modelcontextprotocol/server-memory` | 2026-12-15 |
+| ✅ | [Playwright](skills/playwright/) | 3 | `npm @playwright/mcp` | 2026-12-15 |
+| ✅ | [Sequential Thinking](skills/sequential-thinking/) | 1 | `npm @modelcontextprotocol/server-sequential-thinking` | 2026-12-15 |
+| ❌ | [Serena](skills/serena/) | 6 | `git github.com/oraios/serena` | 2026-12-15 |
+| ✅ | [Time](skills/time/) | 2 | `pypi mcp-server-time` | 2026-12-15 |
 
 | mark | meaning |
 | --- | --- |
@@ -162,7 +162,7 @@ Needs swarmkit-runtime `>=1.199.0` · upstream `npm @modelcontextprotocol/server
 | [`fs-search-files`](skills/filesystem/README.md) | `search_files` | read |
 | [`fs-write-file`](skills/filesystem/README.md) | `write_file` | write |
 
-### ⬜ [Fluree Memory](skills/fluree-memory/)
+### ✅ [Fluree Memory](skills/fluree-memory/)
 
 Typed memories — facts, decisions, constraints — that an agent recalls and updates in place.
 

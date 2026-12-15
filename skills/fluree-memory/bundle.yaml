@@ -3,14 +3,11 @@ kind: SkillBundle
 metadata:
   id: fluree-memory
   name: Fluree Memory
-  description: Typed memories — facts, decisions, constraints — that an agent recalls and updates in
-    place.
+  description: "Typed memories \u2014 facts, decisions, constraints \u2014 that an agent recalls and updates\
+    \ in place."
 server:
   id: fluree-memory
   transport: stdio
-  # `fluree init` first: without it, memory_add answers "Stored memory" and keeps nothing once the
-  # process ends. It is idempotent and keeps existing memories. The directory comes in as $0 because
-  # the checks start servers without a working directory.
   command:
   - sh
   - -c
@@ -24,8 +21,6 @@ server:
     memory_add: write
     memory_update: write
     memory_forget: write
-    # Takes arbitrary SPARQL. Fluree refuses UPDATE today ("not yet supported"), which is a promise
-    # to change, so it is declared write and fails closed. No skill exposes it.
     kg_query: write
 skills:
 - fluree-memory-status
@@ -37,7 +32,9 @@ provenance:
   upstream: github fluree/db (fluree CLI, `fluree mcp serve`)
   maintainer: delivstat/swarmkit-skills
 verification:
-  state: unverified
+  state: verified
+  checked_at: '2026-12-15'
+  detail: 4 tool(s) present
 check:
   env:
     SWARMKIT_FLUREE_MEMORY_DIR: /tmp
