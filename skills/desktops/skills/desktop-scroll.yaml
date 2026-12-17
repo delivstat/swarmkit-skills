@@ -1,0 +1,19 @@
+apiVersion: swarmkit/v1
+kind: Skill
+metadata:
+  id: desktop-scroll
+  name: Desktop Scroll
+  description: 'Scrolls a desktop at a point and returns a screenshot. Declared effects: write.'
+category: capability
+implementation:
+  type: mcp_tool
+  server: desktops
+  tool: desktop_scroll
+iam:
+  required_scopes:
+  - workspace:write
+provenance:
+  authored_by: human
+  version: 1.0.0
+  requires_runtime: '>=1.276.0'
+  registry: swarmkit-skills

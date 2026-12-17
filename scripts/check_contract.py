@@ -273,7 +273,7 @@ async def check_invocations(bundles: list[Path], problems: list[str]) -> tuple[i
             skipped += 1
             continue
         for key, value in ((bundle.get("check") or {}).get("env") or {}).items():
-            os.environ.setdefault(key, str(ROOT if value == "." else value))
+            os.environ.setdefault(key, str(ROOT) if value == "." else str(value).replace("${ROOT}", str(ROOT)))
         try:
             ok, detail, disagreements = await asyncio.wait_for(
                 _exercise(bundle, spec, ROOT), timeout=240

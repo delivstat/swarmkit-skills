@@ -1,0 +1,19 @@
+apiVersion: swarmkit/v1
+kind: Skill
+metadata:
+  id: desktop-destroy
+  name: Desktop Destroy
+  description: 'Destroys a desktop and everything in it. Desktops also end at their time limit and with their run.'
+category: capability
+implementation:
+  type: mcp_tool
+  server: desktops
+  tool: desktop_destroy
+iam:
+  required_scopes:
+  - workspace:write
+provenance:
+  authored_by: human
+  version: 1.0.0
+  requires_runtime: '>=1.276.0'
+  registry: swarmkit-skills

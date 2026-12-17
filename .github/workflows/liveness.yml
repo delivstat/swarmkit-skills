@@ -24,7 +24,7 @@ jobs:
         with: { python-version: "3.11" }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - run: pip install -q "mcp<2" pyyaml uv
+      - run: pip install -q "mcp<2" pyyaml uv "swarmkit-runtime>=1.276.0"  # the desktops bundle runs `swarmkit desktop-server`
       - name: Install the fluree CLI (the one server npx and uvx do not fetch)
         run: scripts/install_fluree.sh
 
