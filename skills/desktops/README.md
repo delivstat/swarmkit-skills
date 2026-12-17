@@ -18,8 +18,15 @@ is [Disposable desktops](https://github.com/delivstat/swarmkit/blob/main/docs/si
   the server doesn't start.
 - **Desktops are disposable by design.** One ends at its profile's time limit, when its run ends, or
   when it's destroyed, even if no SwarmKit process is left to end it.
-- **Network is off by default.** `network: allowlist` opens named hosts through a proxy, and creating
-  such a desktop waits for a person's approval unless the profile says otherwise.
+- **Network is off by default.** `network: allowlist` opens named hosts through a proxy, and
+  `network: host` gives the desktop the host's network, VPN included. Creating either waits for a
+  person's approval unless the profile says otherwise.
+- **A desktop can come up with the services it needs**, from a compose file the profile references
+  (`stack:` / `stacks:`), or one the agent proposes where the profile allows it (`agent_stacks:`).
+  Creating a desktop from an agent's stack always waits for a person, who sees every file. Recipes:
+  [Desktop stacks](https://github.com/delivstat/swarmkit/blob/main/docs/site/guides/desktop-stacks.md);
+  every field and rule:
+  [desktops reference](https://github.com/delivstat/swarmkit/blob/main/docs/site/reference/desktops.md).
 
 ## Add it
 
@@ -47,6 +54,7 @@ mcp_servers:
     desktop_list: read
     desktop_screenshot: read
     desktop_approval: read
+    desktop_stack_show: read
     desktop_create: write
     desktop_click: write
     desktop_type: write
@@ -55,17 +63,19 @@ mcp_servers:
     desktop_destroy: write
     desktop_rejected: write
     desktop_end_run: write
+    desktop_stack_propose: write
 ```
 
 ```yaml
 # a topology or archetype
 skills:
-  - pack:desktops         # the read skills: profiles, list, screenshot
+  - pack:desktops         # the read skills: profiles, list, screenshot, stack-show
   - desktop-create
   - desktop-click
   - desktop-type
   - desktop-key
   - desktop-destroy
+  - desktop-stack-propose # only where the profile has agent_stacks:
 ```
 
 `pack:desktops` carries the read skills only, so an agent that should only look gets them alone.
@@ -75,7 +85,7 @@ Every action that changes a desktop is named where you want it.
 them to ask a profile which actions need a person, to apply `on_reject`, and to end a run's desktops.
 They have no skills here, but keep them in `effects`.
 
-Needs swarmkit-runtime **>=1.276.0**. Upstream:
+Needs swarmkit-runtime **>=1.280.0** (1.276.0 for everything but the two stack skills). Upstream:
 [swarmkit-runtime](https://pypi.org/project/swarmkit-runtime/) (`swarmkit desktop-server`).
 
 ## Skills
@@ -136,7 +146,9 @@ without being able to change it.
 | category | capability |
 | effects | **write** |
 
-**What it does.** Starts a desktop from a profile and returns its id and a first screenshot.
+**What it does.** Starts a desktop from a profile and returns its id and a first screenshot. Its
+optional `stack` names a compose file the profile lists, or an agent stack reference from
+`desktop-stack-propose`; with a stack, the result also says what the stack runs.
 
 **Why you would want it.** It's the only way in. The profile decides everything about the desktop;
 the agent only names it.
@@ -219,3 +231,39 @@ counts as a write; `approve: [key]` on a profile makes each press wait for a per
 its `max_concurrent` limit. Desktops also end at their time limit and with their run.
 
 **When to grant it.** With `desktop-create`, always.
+
+### `desktop-stack-propose`
+
+| | |
+| --- | --- |
+| tool | `desktop_stack_propose` |
+| category | capability |
+| effects | **write** |
+
+**What it does.** Takes a compose file and the files it needs, checks them against the profile's
+`agent_stacks:` rules, stores them by content and returns a reference like
+`agent:orders-lab@f815db98362cb299`. Nothing starts.
+
+**Why you would want it.** For tasks where the agent should build what it needs: a database seeded
+for this test, a mock of an API, a small app. Pass the reference to `desktop-create`; a person
+approves it after reading every file, and the desktop runs exactly that content.
+
+**When to grant it.** Only where a profile has `agent_stacks:`. A refusal lists every reason
+(`privileged`, an unpinned image, a mount outside the stack…), so put the short rules in the agent's
+prompt; the [desktop stacks guide](https://github.com/delivstat/swarmkit/blob/main/docs/site/guides/desktop-stacks.md)
+has the text.
+
+### `desktop-stack-show`
+
+| | |
+| --- | --- |
+| tool | `desktop_stack_show` |
+| category | capability |
+| effects | **read** |
+
+**What it does.** Shows a proposed stack in full: its hash, what it asks for, and every file.
+
+**Why you would want it.** An agent can check what it proposed before creating a desktop from it,
+and a reviewing agent can read a stack without being able to start it.
+
+**When to grant it.** With `desktop-stack-propose`. It's a read, so `pack:desktops` carries it.

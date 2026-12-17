@@ -1,0 +1,20 @@
+apiVersion: swarmkit/v1
+kind: Skill
+metadata:
+  id: desktop-stack-propose
+  name: Desktop Stack Propose
+  description: 'Proposes a compose stack (the services a desktop needs beside it) for a person to approve, and returns
+      its reference. Nothing starts. Every reason a stack can''t run comes back at once. Declared effects: write.'
+category: capability
+implementation:
+  type: mcp_tool
+  server: desktops
+  tool: desktop_stack_propose
+iam:
+  required_scopes:
+  - workspace:write
+provenance:
+  authored_by: human
+  version: 1.0.0
+  requires_runtime: '>=1.280.0'
+  registry: swarmkit-skills

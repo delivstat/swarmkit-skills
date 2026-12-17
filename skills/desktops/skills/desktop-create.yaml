@@ -3,8 +3,9 @@ kind: Skill
 metadata:
   id: desktop-create
   name: Desktop Create
-  description: 'Starts a desktop from a profile and returns its id and a first screenshot. It ends at its time limit,
-      with its run, or when destroyed. Declared effects: write.'
+  description: 'Starts a desktop from a profile and returns its id and a first screenshot. `stack` (optional) names a
+      compose stack the profile lists, or an agent stack reference from desktop_stack_propose, which waits for a person.
+      It ends at its time limit, with its run, or when destroyed. Declared effects: write.'
 category: capability
 implementation:
   type: mcp_tool

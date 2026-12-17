@@ -8,7 +8,7 @@ an argument, or disappears, and the entry keeps claiming it works. A nightly job
 here and asks whether the tool each skill names still exists, so *verified* carries a date rather
 than a promise.
 
-**18 bundles · 65 skills.**
+**18 bundles · 67 skills.**
 
 ## How an entry is checked
 
@@ -44,7 +44,7 @@ wants. Every entry here has that already written down and checked.
 | --- | --- | --- | --- | --- |
 | ✅ | [Chrome DevTools](skills/chrome-devtools/) | 5 | `npm chrome-devtools-mcp` | 2026-12-16 |
 | ✅ | [Context7](skills/context7/) | 2 | `npm @upstash/context7-mcp` | 2026-12-16 |
-| ⬜ | [Disposable desktops](skills/desktops/) | 9 | `pypi swarmkit-runtime (`swarmkit desktop-server`, bundled with the runtime)` | — |
+| ⬜ | [Disposable desktops](skills/desktops/) | 11 | `pypi swarmkit-runtime (`swarmkit desktop-server`, bundled with the runtime)` | — |
 | ✅ | [DuckDB](skills/duckdb/) | 3 | `pypi mcp-server-motherduck` | 2026-12-16 |
 | ❌ | [Excel](skills/excel/) | 6 | `pypi excel-mcp-server` | 2026-12-16 |
 | ✅ | [Fetch](skills/fetch/) | 1 | `pypi mcp-server-fetch` | 2026-12-16 |
@@ -117,7 +117,7 @@ Needs swarmkit-runtime `>=1.199.0` · upstream `npm @upstash/context7-mcp`
 
 Create a sandboxed Linux desktop, operate it through screenshots, clicks and typing, and destroy it. For apps with no API.
 
-Needs swarmkit-runtime `>=1.276.0` · upstream `pypi swarmkit-runtime (`swarmkit desktop-server`, bundled with the runtime)`
+Needs swarmkit-runtime `>=1.280.0` · upstream `pypi swarmkit-runtime (`swarmkit desktop-server`, bundled with the runtime)`
 
 | skill | tool | effects |
 | --- | --- | --- |
@@ -129,6 +129,8 @@ Needs swarmkit-runtime `>=1.276.0` · upstream `pypi swarmkit-runtime (`swarmkit
 | [`desktop-profiles`](skills/desktops/README.md) | `desktop_profiles` | read |
 | [`desktop-screenshot`](skills/desktops/README.md) | `desktop_screenshot` | read |
 | [`desktop-scroll`](skills/desktops/README.md) | `desktop_scroll` | write |
+| [`desktop-stack-propose`](skills/desktops/README.md) | `desktop_stack_propose` | write |
+| [`desktop-stack-show`](skills/desktops/README.md) | `desktop_stack_show` | read |
 | [`desktop-type`](skills/desktops/README.md) | `desktop_type` | write |
 
 ### ✅ [DuckDB](skills/duckdb/)
