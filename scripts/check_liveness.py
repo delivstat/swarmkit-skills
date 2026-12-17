@@ -89,7 +89,7 @@ async def _check(path: Path) -> Outcome:
     # var already set, so CI and a laptop can each point it somewhere sensible.
     env = {**os.environ}
     for key, value in ((bundle.get("check") or {}).get("env") or {}).items():
-        env.setdefault(key, str(ROOT if value == "." else value))
+        env.setdefault(key, str(ROOT) if value == "." else str(value).replace("${ROOT}", str(ROOT)))
 
     argv = _argv_with(server, env)
     params = StdioServerParameters(command=argv[0], args=argv[1:], env=env)

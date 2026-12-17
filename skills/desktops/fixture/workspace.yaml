@@ -1,0 +1,11 @@
+# The smallest workspace the desktops bundle's check needs: one profile for desktop_profiles to
+# list. Nothing here starts a desktop.
+apiVersion: swarmkit/v1
+kind: Workspace
+metadata: {id: desktops-check, name: Desktops bundle check}
+desktops:
+  profiles:
+    - id: editor
+      description: The Mousepad text editor. No network.
+      image: {packages: [mousepad]}
+      start: [[mousepad]]
