@@ -3,8 +3,8 @@ kind: SkillBundle
 metadata:
   id: desktops
   name: Disposable desktops
-  description: Create a sandboxed Linux desktop, operate it through screenshots, clicks and typing,
-    and destroy it. For apps with no API.
+  description: Create a sandboxed Linux desktop, operate it through screenshots, clicks and typing, and
+    destroy it. For apps with no API.
 server:
   id: desktops
   transport: stdio
@@ -46,12 +46,14 @@ provenance:
   upstream: pypi swarmkit-runtime (`swarmkit desktop-server`, bundled with the runtime)
   maintainer: delivstat/swarmkit-skills
 verification:
-  state: unverified
+  state: verified
+  checked_at: '2026-12-17'
+  detail: 11 tool(s) present
 check:
   env:
     SWARMKIT_DESKTOPS_WORKSPACE: ${ROOT}/skills/desktops/fixture
-  note: the server ships with swarmkit-runtime>=1.280.0; the check lists the tools and reads the
-    fixture's profiles. Creating a desktop needs Docker or podman, which the check doesn't exercise.
+  note: the server ships with swarmkit-runtime>=1.280.0; the check lists the tools and reads the fixture's
+    profiles. Creating a desktop needs Docker or podman, which the check doesn't exercise.
   invoke:
     tool: desktop_profiles
     args: {}
