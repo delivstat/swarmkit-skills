@@ -26,6 +26,7 @@ from pathlib import Path
 
 import yaml
 from mcp import ClientSession, StdioServerParameters
+from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.stdio import stdio_client
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,6 +71,14 @@ def _argv_with(server: dict, env: dict[str, str]) -> list[str]:
     ]
 
 
+_ENV_DEFAULT = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}")
+
+
+def _expand_endpoint(endpoint: str, env: dict[str, str]) -> str:
+    """`${VAR}` and `${VAR:-default}`, as the runtime expands any artifact string."""
+    return _ENV_DEFAULT.sub(lambda m: env.get(m.group(1)) or (m.group(2) or ""), endpoint)
+
+
 async def _check(path: Path) -> Outcome:
     bundle = yaml.safe_load(path.read_text())
     name = path.parent.name
@@ -91,12 +100,18 @@ async def _check(path: Path) -> Outcome:
     for key, value in ((bundle.get("check") or {}).get("env") or {}).items():
         env.setdefault(key, str(ROOT) if value == "." else str(value).replace("${ROOT}", str(ROOT)))
 
-    argv = _argv_with(server, env)
-    params = StdioServerParameters(command=argv[0], args=argv[1:], env=env)
     try:
         async with contextlib.AsyncExitStack() as stack:
-            transport = await stack.enter_async_context(stdio_client(params))
-            session = await stack.enter_async_context(ClientSession(*transport))
+            if server.get("transport") == "http":
+                # Streamable HTTP, the MCP transport since 2025-03-26. An SSE-only server would
+                # need sse_client; none in the catalogue is one.
+                url = _expand_endpoint(str(server.get("endpoint", "")), env)
+                transport = await stack.enter_async_context(streamablehttp_client(url))
+            else:
+                argv = _argv_with(server, env)
+                params = StdioServerParameters(command=argv[0], args=argv[1:], env=env)
+                transport = await stack.enter_async_context(stdio_client(params))
+            session = await stack.enter_async_context(ClientSession(transport[0], transport[1]))
             await asyncio.wait_for(session.initialize(), timeout=TIMEOUT_S)
             listed = await asyncio.wait_for(session.list_tools(), timeout=TIMEOUT_S)
             names = {t.name for t in listed.tools}
