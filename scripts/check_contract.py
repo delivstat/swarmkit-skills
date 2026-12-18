@@ -137,6 +137,17 @@ def _config_for(bundle: dict, *, permission: str | None = None) -> Any:
     from swarmkit_runtime.mcp._client import parse_mcp_servers
 
     raw = dict(bundle["server"])
+    if "endpoint" in raw:
+        # The runtime expands `${VAR:-default}` in any artifact string when a workspace loads;
+        # this check parses the bundle block directly, so it expands the endpoint the same way.
+        import os
+        import re
+
+        raw["endpoint"] = re.sub(
+            r"\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}",
+            lambda m: os.environ.get(m.group(1)) or (m.group(2) or ""),
+            str(raw["endpoint"]),
+        )
     if permission:
         raw["permission"] = permission
     server = McpServer.model_validate(raw)

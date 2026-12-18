@@ -1,0 +1,19 @@
+apiVersion: swarmkit/v1
+kind: Skill
+metadata:
+  id: simple-kb-propose
+  name: Simple KB Propose
+  description: "Propose a new note or a correction, with citations. It waits for a person to approve it before it joins the base, so an agent can contribute without editing anything directly."
+category: capability
+implementation:
+  type: mcp_tool
+  server: simple-kb
+  tool: propose
+iam:
+  required_scopes:
+  - workspace:write
+provenance:
+  authored_by: human
+  version: 1.0.0
+  requires_runtime: '>=1.283.1'
+  registry: swarmkit-skills

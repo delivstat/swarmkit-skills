@@ -1,0 +1,54 @@
+apiVersion: swarmkit/v1
+kind: SkillBundle
+metadata:
+  id: simple-kb
+  name: Simple KB
+  description: "Search, read and add to self-hosted knowledge bases — documents, PDFs, recordings\
+    \ and videos — with cited answers."
+server:
+  id: simple-kb
+  transport: http
+  endpoint: ${SKB_URL:-http://127.0.0.1:8765}/mcp
+  permission: cautious
+  effects:
+    kb_list: read
+    search: read
+    fetch: read
+    kb_index: read
+    kb_asset: read
+    links: read
+    proposal_status: read
+    build_status: read
+    list_files: read
+    propose: write
+    add_file: write
+    remove_file: write
+    kb_create: write
+    kb_delete: write
+skills:
+- simple-kb-list
+- simple-kb-search
+- simple-kb-fetch
+- simple-kb-browse
+- simple-kb-propose
+- simple-kb-add-file
+- simple-kb-build-status
+- simple-kb-list-files
+- simple-kb-remove-file
+requires_runtime: '>=1.283.1'
+provenance:
+  upstream: pypi simple-kb (skb serve, MCP at /mcp)
+  maintainer: delivstat/swarmkit-skills
+verification:
+  state: verified
+  checked_at: '2026-12-18'
+  detail: 9 tool(s) present
+check:
+  requires_env:
+  - SKB_URL
+  note: needs a running `skb serve` (scripts/start_skb.sh starts one with a fixture base)
+  invoke:
+    tool: search
+    args:
+      query: who carries the pager
+    expect: Ana

@@ -8,7 +8,7 @@ an argument, or disappears, and the entry keeps claiming it works. A nightly job
 here and asks whether the tool each skill names still exists, so *verified* carries a date rather
 than a promise.
 
-**18 bundles · 67 skills.**
+**19 bundles · 76 skills.**
 
 ## How an entry is checked
 
@@ -59,6 +59,7 @@ wants. Every entry here has that already written down and checked.
 | ✅ | [Playwright](skills/playwright/) | 3 | `npm @playwright/mcp` | 2026-12-18 |
 | ✅ | [Sequential Thinking](skills/sequential-thinking/) | 1 | `npm @modelcontextprotocol/server-sequential-thinking` | 2026-12-18 |
 | ❌ | [Serena](skills/serena/) | 6 | `git github.com/oraios/serena` | 2026-12-18 |
+| ✅ | [Simple KB](skills/simple-kb/) | 9 | `pypi simple-kb (skb serve, MCP at /mcp)` | 2026-12-18 |
 | ✅ | [Time](skills/time/) | 2 | `pypi mcp-server-time` | 2026-12-18 |
 
 | mark | meaning |
@@ -305,6 +306,24 @@ Needs swarmkit-runtime `>=1.199.0` · upstream `git github.com/oraios/serena`
 | [`serena-find-symbol`](skills/serena/README.md) | `find_symbol` | read |
 | [`serena-replace-symbol-body`](skills/serena/README.md) | `replace_symbol_body` | write |
 | [`serena-symbols-overview`](skills/serena/README.md) | `get_symbols_overview` | read |
+
+### ✅ [Simple KB](skills/simple-kb/)
+
+Search, read and add to self-hosted knowledge bases — documents, PDFs, recordings and videos — with cited answers.
+
+Needs swarmkit-runtime `>=1.283.1` · upstream `pypi simple-kb (skb serve, MCP at /mcp)`
+
+| skill | tool | effects |
+| --- | --- | --- |
+| [`simple-kb-add-file`](skills/simple-kb/README.md) | `add_file` | write |
+| [`simple-kb-browse`](skills/simple-kb/README.md) | `kb_index` | read |
+| [`simple-kb-build-status`](skills/simple-kb/README.md) | `build_status` | read |
+| [`simple-kb-fetch`](skills/simple-kb/README.md) | `fetch` | read |
+| [`simple-kb-list-files`](skills/simple-kb/README.md) | `list_files` | read |
+| [`simple-kb-list`](skills/simple-kb/README.md) | `kb_list` | read |
+| [`simple-kb-propose`](skills/simple-kb/README.md) | `propose` | write |
+| [`simple-kb-remove-file`](skills/simple-kb/README.md) | `remove_file` | write |
+| [`simple-kb-search`](skills/simple-kb/README.md) | `search` | read |
 
 ### ✅ [Time](skills/time/)
 

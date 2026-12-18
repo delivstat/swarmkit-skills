@@ -1,0 +1,19 @@
+apiVersion: swarmkit/v1
+kind: Skill
+metadata:
+  id: simple-kb-list
+  name: Simple KB List
+  description: "The knowledge bases this token may read, each with its description. Lets an agent pick the right base before it searches."
+category: capability
+implementation:
+  type: mcp_tool
+  server: simple-kb
+  tool: kb_list
+iam:
+  required_scopes:
+  - workspace:read
+provenance:
+  authored_by: human
+  version: 1.0.0
+  requires_runtime: '>=1.283.1'
+  registry: swarmkit-skills
