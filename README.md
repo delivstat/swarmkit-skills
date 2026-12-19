@@ -42,25 +42,25 @@ wants. Every entry here has that already written down and checked.
 
 | | bundle | skills | needs | verified |
 | --- | --- | --- | --- | --- |
-| ✅ | [Chrome DevTools](skills/chrome-devtools/) | 5 | `npm chrome-devtools-mcp` | 2026-12-18 |
-| ✅ | [Context7](skills/context7/) | 2 | `npm @upstash/context7-mcp` | 2026-12-18 |
-| ✅ | [Disposable desktops](skills/desktops/) | 11 | `pypi swarmkit-runtime (`swarmkit desktop-server`, bundled with the runtime)` | 2026-12-18 |
-| ✅ | [DuckDB](skills/duckdb/) | 3 | `pypi mcp-server-motherduck` | 2026-12-18 |
-| ❌ | [Excel](skills/excel/) | 6 | `pypi excel-mcp-server` | 2026-12-18 |
-| ✅ | [Fetch](skills/fetch/) | 1 | `pypi mcp-server-fetch` | 2026-12-18 |
-| ✅ | [Filesystem](skills/filesystem/) | 4 | `npm @modelcontextprotocol/server-filesystem` | 2026-12-18 |
-| ✅ | [Fluree Memory](skills/fluree-memory/) | 4 | `github fluree/db (fluree CLI, `fluree mcp serve`)` | 2026-12-18 |
-| ✅ | [Git](skills/git/) | 3 | `pypi mcp-server-git` | 2026-12-18 |
-| 🔑 | [Gmail](skills/gmail/) | 3 | `Google Workspace remote MCP — https://developers.google.com/workspace/guides/configure-mcp-servers` | 2026-12-18 |
-| 🔑 | [Google Calendar](skills/google-calendar/) | 4 | `Google Workspace remote MCP — https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server` | 2026-12-18 |
-| 🔑 | [Cloudflare Kitesurf](skills/kitesurf/) | 6 | `npm chrome-devtools-mcp, connected to Cloudflare Browser Run (browser=kitesurf) — https://developers.cloudflare.com/browser-run/cdp/mcp-clients/` | 2026-12-18 |
-| ✅ | [MarkItDown](skills/markitdown/) | 1 | `pypi markitdown-mcp` | 2026-12-18 |
-| ✅ | [Memory](skills/memory/) | 2 | `npm @modelcontextprotocol/server-memory` | 2026-12-18 |
-| ✅ | [Playwright](skills/playwright/) | 3 | `npm @playwright/mcp` | 2026-12-18 |
-| ✅ | [Sequential Thinking](skills/sequential-thinking/) | 1 | `npm @modelcontextprotocol/server-sequential-thinking` | 2026-12-18 |
-| ❌ | [Serena](skills/serena/) | 6 | `git github.com/oraios/serena` | 2026-12-18 |
-| ✅ | [Simple KB](skills/simple-kb/) | 9 | `pypi simple-kb (skb serve, MCP at /mcp)` | 2026-12-18 |
-| ✅ | [Time](skills/time/) | 2 | `pypi mcp-server-time` | 2026-12-18 |
+| ✅ | [Chrome DevTools](skills/chrome-devtools/) | 5 | `npm chrome-devtools-mcp` | 2026-12-19 |
+| ✅ | [Context7](skills/context7/) | 2 | `npm @upstash/context7-mcp` | 2026-12-19 |
+| ✅ | [Disposable desktops](skills/desktops/) | 11 | `pypi swarmkit-runtime (`swarmkit desktop-server`, bundled with the runtime)` | 2026-12-19 |
+| ✅ | [DuckDB](skills/duckdb/) | 3 | `pypi mcp-server-motherduck` | 2026-12-19 |
+| ❌ | [Excel](skills/excel/) | 6 | `pypi excel-mcp-server` | 2026-12-19 |
+| ✅ | [Fetch](skills/fetch/) | 1 | `pypi mcp-server-fetch` | 2026-12-19 |
+| ✅ | [Filesystem](skills/filesystem/) | 4 | `npm @modelcontextprotocol/server-filesystem` | 2026-12-19 |
+| ✅ | [Fluree Memory](skills/fluree-memory/) | 4 | `github fluree/db (fluree CLI, `fluree mcp serve`)` | 2026-12-19 |
+| ✅ | [Git](skills/git/) | 3 | `pypi mcp-server-git` | 2026-12-19 |
+| 🔑 | [Gmail](skills/gmail/) | 3 | `Google Workspace remote MCP — https://developers.google.com/workspace/guides/configure-mcp-servers` | 2026-12-19 |
+| 🔑 | [Google Calendar](skills/google-calendar/) | 4 | `Google Workspace remote MCP — https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server` | 2026-12-19 |
+| 🔑 | [Cloudflare Kitesurf](skills/kitesurf/) | 6 | `npm chrome-devtools-mcp, connected to Cloudflare Browser Run (browser=kitesurf) — https://developers.cloudflare.com/browser-run/cdp/mcp-clients/` | 2026-12-19 |
+| ✅ | [MarkItDown](skills/markitdown/) | 1 | `pypi markitdown-mcp` | 2026-12-19 |
+| ✅ | [Memory](skills/memory/) | 2 | `npm @modelcontextprotocol/server-memory` | 2026-12-19 |
+| ✅ | [Playwright](skills/playwright/) | 3 | `npm @playwright/mcp` | 2026-12-19 |
+| ✅ | [Sequential Thinking](skills/sequential-thinking/) | 1 | `npm @modelcontextprotocol/server-sequential-thinking` | 2026-12-19 |
+| ❌ | [Serena](skills/serena/) | 6 | `git github.com/oraios/serena` | 2026-12-19 |
+| ✅ | [Simple KB](skills/simple-kb/) | 9 | `pypi simple-kb (skb serve, MCP at /mcp)` | 2026-12-19 |
+| ✅ | [Time](skills/time/) | 2 | `pypi mcp-server-time` | 2026-12-19 |
 
 | mark | meaning |
 | --- | --- |

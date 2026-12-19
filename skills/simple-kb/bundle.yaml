@@ -3,8 +3,8 @@ kind: SkillBundle
 metadata:
   id: simple-kb
   name: Simple KB
-  description: "Search, read and add to self-hosted knowledge bases — documents, PDFs, recordings\
-    \ and videos — with cited answers."
+  description: "Search, read and add to self-hosted knowledge bases \u2014 documents, PDFs, recordings\
+    \ and videos \u2014 with cited answers."
 server:
   id: simple-kb
   transport: http
@@ -41,7 +41,7 @@ provenance:
   maintainer: delivstat/swarmkit-skills
 verification:
   state: verified
-  checked_at: '2026-12-18'
+  checked_at: '2026-12-19'
   detail: 9 tool(s) present
 check:
   requires_env:
