@@ -85,7 +85,7 @@ Every action that changes a desktop is named where you want it.
 them to ask a profile which actions need a person, to apply `on_reject`, and to end a run's desktops.
 They have no skills here, but keep them in `effects`.
 
-Needs swarmkit-runtime **>=1.280.0** (1.276.0 for everything but the two stack skills). Upstream:
+Needs swarmkit-runtime **>=1.293.0** (1.276.0 for the core tools, 1.280.0 for the two stack skills, 1.293.0 for `desktop-type-secret`). Upstream:
 [swarmkit-runtime](https://pypi.org/project/swarmkit-runtime/) (`swarmkit desktop-server`).
 
 ## Skills
@@ -267,3 +267,23 @@ has the text.
 and a reviewing agent can read a stack without being able to start it.
 
 **When to grant it.** With `desktop-stack-propose`. It's a read, so `pack:desktops` carries it.
+
+### `desktop-type-secret`
+
+| | |
+| --- | --- |
+| tool | `desktop_type_secret` |
+| category | capability |
+| effects | **write** |
+
+**What it does.** Types a saved credential's value, usually a password, into whatever has focus on a
+desktop. Only credentials the profile lists under `secrets:`. The runtime hands the value to the
+server at call time; the agent, the chat and the audit log see only the credential's name.
+
+**Why you would want it.** For a site with only a sign-in page and no API. If nobody has stored the
+password yet, the chat asks for it once; a person approves every time it's typed, with the page on
+screen.
+
+**When to grant it.** Only with a profile that lists the credential in `secrets:`, and only to an
+agent that signs in to sites. Leave it out of `pack:desktops` defaults; it's a write. See
+[Typing a password](https://github.com/delivstat/swarmkit/blob/main/docs/site/reference/desktops.md#typing-a-password).
