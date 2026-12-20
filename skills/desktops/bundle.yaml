@@ -20,6 +20,7 @@ server:
     desktop_screenshot: read
     desktop_approval: read
     desktop_stack_show: read
+    desktop_secret_allowed: read
     desktop_create: write
     desktop_click: write
     desktop_type: write
@@ -29,6 +30,7 @@ server:
     desktop_rejected: write
     desktop_end_run: write
     desktop_stack_propose: write
+    desktop_type_secret: write
 skills:
 - desktop-profiles
 - desktop-list
@@ -41,18 +43,19 @@ skills:
 - desktop-destroy
 - desktop-stack-propose
 - desktop-stack-show
-requires_runtime: '>=1.280.0'
+- desktop-type-secret
+requires_runtime: '>=1.293.0'
 provenance:
   upstream: pypi swarmkit-runtime (`swarmkit desktop-server`, bundled with the runtime)
   maintainer: delivstat/swarmkit-skills
 verification:
   state: verified
-  checked_at: '2026-12-19'
-  detail: 11 tool(s) present
+  checked_at: '2026-12-20'
+  detail: 12 tool(s) present
 check:
   env:
     SWARMKIT_DESKTOPS_WORKSPACE: ${ROOT}/skills/desktops/fixture
-  note: the server ships with swarmkit-runtime>=1.280.0; the check lists the tools and reads the fixture's
+  note: the server ships with swarmkit-runtime>=1.293.0; the check lists the tools and reads the fixture's
     profiles. Creating a desktop needs Docker or podman, which the check doesn't exercise.
   invoke:
     tool: desktop_profiles

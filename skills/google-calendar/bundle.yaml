@@ -16,6 +16,13 @@ server:
     list_events: read
     get_event: read
     suggest_time: read
+credential:
+  source: oauth
+  identity: per-user
+  label: Google Calendar
+  category: calendar
+  config:
+    endpoint: https://calendarmcp.googleapis.com/mcp/v1
 skills:
 - list-calendars
 - list-events

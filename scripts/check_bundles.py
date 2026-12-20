@@ -42,6 +42,26 @@ def main() -> int:
         if declared != files:
             problems.append(f"{name}: bundle.skills {sorted(declared)} != files {sorted(files)}")
 
+        # A credential block (SwarmKit connect-in-chat slice 6a) is what lets a workspace offer the
+        # bundle for adding from a chat. It must be the credential the server uses, and say what to
+        # call it and what kind of account it is, or the add card and connections_list can't.
+        cred = b.get("credential")
+        if cred is not None:
+            cid = cred.get("id") or server.get("credentials_ref")
+            if not cid:
+                problems.append(f"{name}: credential block but no id and no server.credentials_ref")
+            elif server.get("credentials_ref") != cid:
+                problems.append(f"{name}: credential id {cid!r} isn't server.credentials_ref")
+            if cred.get("source") not in {
+                "env", "file", "oauth", "stored", "hashicorp-vault", "aws-secrets-manager",
+                "gcp-secret-manager", "azure-key-vault", "plugin",
+            }:
+                problems.append(f"{name}: credential.source {cred.get('source')!r} is unknown")
+            if not str(cred.get("label") or "").strip():
+                problems.append(f"{name}: credential has no label for the add card")
+            if not cred.get("category"):
+                problems.append(f"{name}: credential has no category; connections_list skips it")
+
         effects = server.get("effects") or {}
         # An accepted disagreement with a server's readOnlyHint must name a declared tool and say
         # why — an override with no reason is a silenced check, not a considered one.

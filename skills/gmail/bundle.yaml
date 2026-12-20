@@ -15,6 +15,13 @@ server:
     search_threads: read
     get_thread: read
     get_message: read
+credential:
+  source: oauth
+  identity: per-user
+  label: Gmail
+  category: mail
+  config:
+    endpoint: https://gmailmcp.googleapis.com/mcp/v1
 skills:
 - search-threads
 - get-thread

@@ -35,7 +35,21 @@ skills:
 Then, in the portal: **Connections → Connect Google Calendar**. Google's OAuth flow runs, the
 runtime stores the encrypted token, refreshes on use.
 
-Needs swarmkit-runtime **>=1.259.0** (the per-user OAuth connections shipped in
+**Or let a person add it from a chat** (swarmkit-runtime 1.292.0 or later). The bundle carries
+its own `credential:` block, so a workspace can offer it without declaring anything:
+
+```yaml
+connections:
+  addable: [google-calendar]
+```
+
+When someone asks a Dot for Google Calendar and the workspace doesn't have it, the chat shows an
+"Add Google Calendar?" card with this server's address. An administrator approves it there; the runtime
+writes the credential, server and skills, grants them to the agent that asked, and the same run
+goes on to the sign-in card. Google doesn't let an app register itself, so the operator still
+registers SwarmKit's OAuth client with Google once (`POST /api/oauth/clients`, see SwarmKit's
+connections reference).
+ **>=1.259.0** (the per-user OAuth connections shipped in
 delivstat/swarmkit#976 and #982). Upstream:
 [Google Workspace Calendar MCP server](https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server).
 

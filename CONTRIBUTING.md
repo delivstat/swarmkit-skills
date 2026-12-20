@@ -57,7 +57,10 @@ python3 scripts/build_readme.py        # regenerate the index; never hand-edit R
 ```
 
 If your server needs a credential, say so — add `credentials_ref` and it will report as
-`unverifiable` rather than passing silently. That is an honest state, not a lesser one. A green tick
+`unverifiable` rather than passing silently. If a person should be able to add it from a chat
+(SwarmKit's `connections.addable`), also give the bundle a `credential:` block: the workspace
+`credentials:` entry it needs (`source`, `identity`, `label`, `category`, `config`), for the
+server's `credentials_ref`. That is an honest state, not a lesser one. A green tick
 meaning *we did not look* is worth less than no tick.
 
 If it needs a fixture to answer at all, declare it:

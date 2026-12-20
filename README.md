@@ -8,7 +8,7 @@ an argument, or disappears, and the entry keeps claiming it works. A nightly job
 here and asks whether the tool each skill names still exists, so *verified* carries a date rather
 than a promise.
 
-**19 bundles · 76 skills.**
+**19 bundles · 77 skills.**
 
 ## How an entry is checked
 
@@ -44,7 +44,7 @@ wants. Every entry here has that already written down and checked.
 | --- | --- | --- | --- | --- |
 | ✅ | [Chrome DevTools](skills/chrome-devtools/) | 5 | `npm chrome-devtools-mcp` | 2026-12-19 |
 | ✅ | [Context7](skills/context7/) | 2 | `npm @upstash/context7-mcp` | 2026-12-19 |
-| ✅ | [Disposable desktops](skills/desktops/) | 11 | `pypi swarmkit-runtime (`swarmkit desktop-server`, bundled with the runtime)` | 2026-12-19 |
+| ✅ | [Disposable desktops](skills/desktops/) | 12 | `pypi swarmkit-runtime (`swarmkit desktop-server`, bundled with the runtime)` | 2026-12-20 |
 | ✅ | [DuckDB](skills/duckdb/) | 3 | `pypi mcp-server-motherduck` | 2026-12-19 |
 | ❌ | [Excel](skills/excel/) | 6 | `pypi excel-mcp-server` | 2026-12-19 |
 | ✅ | [Fetch](skills/fetch/) | 1 | `pypi mcp-server-fetch` | 2026-12-19 |
@@ -118,7 +118,7 @@ Needs swarmkit-runtime `>=1.199.0` · upstream `npm @upstash/context7-mcp`
 
 Create a sandboxed Linux desktop, operate it through screenshots, clicks and typing, and destroy it. For apps with no API.
 
-Needs swarmkit-runtime `>=1.280.0` · upstream `pypi swarmkit-runtime (`swarmkit desktop-server`, bundled with the runtime)`
+Needs swarmkit-runtime `>=1.293.0` · upstream `pypi swarmkit-runtime (`swarmkit desktop-server`, bundled with the runtime)`
 
 | skill | tool | effects |
 | --- | --- | --- |
@@ -132,6 +132,7 @@ Needs swarmkit-runtime `>=1.280.0` · upstream `pypi swarmkit-runtime (`swarmkit
 | [`desktop-scroll`](skills/desktops/README.md) | `desktop_scroll` | write |
 | [`desktop-stack-propose`](skills/desktops/README.md) | `desktop_stack_propose` | write |
 | [`desktop-stack-show`](skills/desktops/README.md) | `desktop_stack_show` | read |
+| [`desktop-type-secret`](skills/desktops/README.md) | `desktop_type_secret` | write |
 | [`desktop-type`](skills/desktops/README.md) | `desktop_type` | write |
 
 ### ✅ [DuckDB](skills/duckdb/)
